@@ -1,0 +1,22 @@
+# Validates workflow/action YAML and reusable-workflow inputs/secrets with @actions/workflow-parser.
+# How it works, how to change it, and what to check when upgrading the parser:
+# .agents/skills/workflow-validator/SKILL.md
+name: Validate actions
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  validate-actions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run check:actions
+      - run: npm run test:actions
